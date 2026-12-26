@@ -1,7 +1,6 @@
 # lua-yyjson
 
-A Lua binding for yyjson: one C file, `src/lua_yyjson.c`. How to use it is in `README.md`, why it is built this way in
-`docs/DESIGN.md`.
+A Lua binding for yyjson: one C file, `src/lua_yyjson.c`. How to use it is in `README.md`.
 
 ## Build and gates
 

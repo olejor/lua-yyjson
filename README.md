@@ -1,5 +1,7 @@
 # lua-yyjson
 
+[![ci](https://github.com/olejor/lua-yyjson/actions/workflows/ci.yml/badge.svg)](https://github.com/olejor/lua-yyjson/actions/workflows/ci.yml)
+
 JSON for LuaJIT and Lua 5.1 to 5.4, built on [yyjson](https://github.com/ibireme/yyjson) 0.13.0. It is one C module with
 yyjson compiled in.
 
@@ -78,8 +80,20 @@ Add them together to use several: `json.READ_ALLOW_COMMENTS + json.READ_ALLOW_TR
 | `max_size` | 16 MiB | 1 GiB | bytes of text, read or written |
 | `max_depth` | 1000 | 3000 | arrays and objects inside each other |
 
-`json.encode` and `json.decode` use the defaults. Text made to use much memory, such as millions of empty arrays, took up
-to 33 times its size while it was decoded. For text from strangers, set `max_size` to the largest you expect:
+`json.encode` and `json.decode` use the defaults.
+
+Nesting is limited both ways, and the outermost array or object counts as level 1. Anything deeper gives `nil` and
+a message. A table that contains itself is stopped by the same limit. Use `json.new` for another limit, up to 3000:
+
+```lua
+local ctx = json.new({ max_depth = 2 })
+print(ctx:decode("[[1]]"))      --> table
+print(ctx:decode("[[[1]]]"))    --> nil  nested deeper than 2 levels
+print(ctx:encode({ { {} } }))   --> nil  nested deeper than 2 levels, or a table that contains itself
+```
+
+Text made to use much memory, such as millions of empty arrays, took up to 33 times its size while it was decoded. For
+text from strangers, set `max_size` to the largest you expect:
 
 ```lua
 local ctx = json.new({ max_size = 64 * 1024, max_depth = 32 })
@@ -112,7 +126,7 @@ NaN and infinity cannot be encoded. Strings are UTF-8, and other bytes are refus
 
 Measured against the OpenResty fork of lua-cjson, release 2.1.0.14 built with `-O3`, on an Intel Core i9-9900K with gcc 13.
 Times are microseconds a call, the best of 15 rounds in which the two took turns. The ratio is lua-cjson's time divided by
-lua-yyjson's. The machine had other work at the same time, and between two runs the ratios moved by up to a half.
+lua-yyjson's.
 
 LuaJIT 2.1:
 
@@ -152,9 +166,6 @@ make LUA_PC=luajit bench
 | `make asan` | the tests under the address and undefined-behaviour sanitizers |
 | `make fuzz` | libFuzzer on `decode` and `encode`, `FUZZ_SECONDS=60` each; needs clang |
 | `make bench` | the tables above |
-
-How it works is in [docs/DESIGN.md](docs/DESIGN.md). Programs written for the versions before 1.0:
-[docs/MIGRATION.md](docs/MIGRATION.md).
 
 ## Licence
 
