@@ -5,7 +5,7 @@
 JSON for LuaJIT and Lua 5.1 to 5.4, built on [yyjson](https://github.com/ibireme/yyjson) 0.13.0. It is one C module with
 yyjson compiled in.
 
-- An empty array and an empty object stay apart: `[]` decodes and encodes as `[]`, `{}` as `{}`.
+- An empty JSON list is still a list when you decode it and encode it again: `{"tags":[]}` doesn't become `{"tags":{}}`.
 - Size and depth are limited, so text from strangers cannot use unlimited memory or overflow the stack.
 - A parse error gives the line, the column and the byte.
 
