@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { lua: luajit, dev: libluajit-5.1-dev }
+          - { lua: lua5.1, dev: liblua5.1-0-dev }
+          - { lua: lua5.2, dev: liblua5.2-dev }
+          - { lua: lua5.3, dev: liblua5.3-dev }
+          - { lua: lua5.4, dev: liblua5.4-dev }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y ${{ matrix.lua }} ${{ matrix.dev }} pkg-config clang-format-18
+      - run: make LUA_PC=${{ matrix.lua }}
+      - run: make LUA_PC=${{ matrix.lua }} check
+      - run: make LUA_PC=${{ matrix.lua }} test
+      - run: make LUA_PC=${{ matrix.lua }} asan
+
+  fuzz:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y lua5.4 liblua5.4-dev pkg-config clang-18 libclang-rt-18-dev
+      - run: make LUA_PC=lua5.4 CLANG=clang-18 FUZZ_SECONDS=60 fuzz

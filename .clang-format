@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# Needs clang-format 18, `make fmtcheck`: other major versions format differently.
+
+Language: Cpp
+BasedOnStyle: LLVM
+
+IndentWidth: 4
+UseTab: Never
+ColumnLimit: 0
+PointerAlignment: Right
+
+BreakBeforeBraces: Linux
+IndentCaseLabels: false
+
+InsertBraces: true
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+
+AllowShortFunctionsOnASingleLine: All
+AllowShortCaseLabelsOnASingleLine: true
+Cpp11BracedListStyle: false
+
+# Include order is load-bearing in C.
+SortIncludes: Never
+
+ReflowComments: false
