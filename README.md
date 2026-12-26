@@ -54,6 +54,7 @@ sudo make LUA=$R/luajit/bin/luajit LUA_CFLAGS=-I$R/luajit/include/luajit-2.1 ins
 | `json.new_array([n])` | a new empty array, with room for `n` elements |
 | `json.is_array(v)` | whether `v` is a table marked as an array, as every decoded array is |
 | `json.null` | JSON `null`; a field of it is `nil`, and `tostring` gives `null` |
+| `json._VERSION`, `json._YYJSON_VERSION` | the version of this library, and of the yyjson inside it |
 
 `false` and `null` are values too, so check for failure with `if v == nil`. A wrong argument, such as an unknown flag or
 `encode(nil)`, raises an error.

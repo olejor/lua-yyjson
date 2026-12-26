@@ -517,6 +517,9 @@ end)
 
 test("module table", function()
     eq(type(json._VERSION), "string")
+    local f = assert(io.open("vendor/yyjson/yyjson.h"))
+    eq(json._YYJSON_VERSION, f:read("*a"):match('YYJSON_VERSION_STRING "([^"]+)"'))
+    f:close()
     eq(rawget(_G, "yyjson"), nil)
 end)
 

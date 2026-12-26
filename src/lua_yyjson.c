@@ -790,5 +790,7 @@ int luaopen_yyjson(lua_State *L)
     lua_setfield(L, -2, "null");
     lua_pushliteral(L, LUA_YYJSON_VERSION);
     lua_setfield(L, -2, "_VERSION");
+    lua_pushliteral(L, YYJSON_VERSION_STRING);
+    lua_setfield(L, -2, "_YYJSON_VERSION");
     return 1;
 }
